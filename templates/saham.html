@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hitung Keuntungan Saham</title>
+    <link rel="stylesheet" href="/static/index.css">
+</head>
+<body>
+    <h1>Hitung Keuntungan Saham</h1>
+    <form action="/saham" method="POST">
+        <label for="modal">Modal Awal:</label>
+        <input type="number" id="modal" name="modal" required min="10"><br></br>
+        <label for="saham">saham yg anda investasikan:</label>
+        <input type="text" id="saham" name="saham" required><br><br>
+        <label for="tahun">Tahun Pertama:</label>
+        <input type="number" id="tahun" name="tahun" required min="1900" max="2026"><br><br>
+        <button type="submit">Hitung Keuntungan</button>
+    </form>
+    {% if keuntungan is not none %}
+        <p><strong>Keuntungan: {{ keuntungan }}</strong></p>
+        <p><strong>Persentase Keuntungan: {{ percentage }}%</strong></p>
+    {% endif %}
+    {% if total is not none %}
+        <p><strong>Total uang anda sekarang: {{ total }}</strong></p>
+    {% endif %}
+    {% if price_start is not none %}
+        <p><strong>Harga Saham Awal: {{ price_start }}</strong></p>
+    {% endif %}
+    {% if price_end is not none %}
+        <p><strong>Harga Saham Akhir: {{ price_end }}</strong></p>
+    {% endif %}
+
+    <button onclick="window.location.href='/'">Kembali ke Beranda</button>
+</body>
+</html>
