@@ -6,7 +6,7 @@ app = Flask(__name__, template_folder='../templates', static_folder='../static')
 
 @app.route('/')
 def main():
-    return render_template('templates/index.html')
+    return render_template('index.html')
 
 @app.route('/hitung', methods=['GET', 'POST'])
 def hitung():
@@ -18,8 +18,8 @@ def hitung():
         th = tahun2 - tahun
         keuntungan = modal * (bunga / 100) * th
         total = modal + keuntungan
-        return render_template('templates/hitung.html', keuntungan=keuntungan, total=total)
-    return render_template('templates/hitung.html', keuntungan=None, total=None)
+        return render_template('hitung.html', keuntungan=keuntungan, total=total)
+    return render_template('hitung.html', keuntungan=None, total=None)
 
 @app.route('/saham', methods=['GET', 'POST'])
 def saham():
@@ -39,8 +39,8 @@ def saham():
         percentage = (keuntungan / modal) * 100
         total = modal + keuntungan
 
-        return render_template('templates/saham.html', keuntungan=keuntungan, percentage=percentage, total=total, price_start=price_start, price_end=price_end)
-    return render_template('templates/saham.html', keuntungan=None, percentage=None, total=None, price_start=None, price_end=None)
+        return render_template('saham.html', keuntungan=keuntungan, percentage=percentage, total=total, price_start=price_start, price_end=price_end)
+    return render_template('saham.html', keuntungan=None, percentage=None, total=None, price_start=None, price_end=None)
 
 
 if __name__ == "__main__":
